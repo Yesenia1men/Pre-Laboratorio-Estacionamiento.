@@ -1,0 +1,44 @@
+// Declaración de variables 
+var int cant_filas;
+var int cant_columnas;
+
+cant_filas = 5;
+cant_columnas = 4;
+
+// inicio de la matriz 
+var int estacionamiento[5][4];
+
+estacionamiento[0][0] = 0; estacionamiento[0][1] = 1; estacionamiento[0][2] = 0; estacionamiento[0][3] = 1;
+estacionamiento[1][0] = 1; estacionamiento[1][1] = 0; estacionamiento[1][2] = 0; estacionamiento[1][3] = 0;
+estacionamiento[2][0] = 0; estacionamiento[2][1] = 0; estacionamiento[2][2] = 1; estacionamiento[2][3] = 1;
+estacionamiento[3][0] = 1; estacionamiento[3][1] = 1; estacionamiento[3][2] = 0; estacionamiento[3][3] = 0;
+estacionamiento[4][0] = 0; estacionamiento[4][1] = 1; estacionamiento[4][2] = 1; estacionamiento[4][3] = 0;
+
+// Declaración de variables de entrada
+var int fila;
+var int columna;
+
+// Lectura de las coordenadas solicitadas por el usuario   
+read(fila);
+read(columna);
+
+// 1. Verificar que 'fila' esté dentro del rango válido (0 a 4)
+if (fila >= 0 AND fila < cant_filas)
+    
+    // 2. Verificar que 'columna' esté dentro del rango válido (0 a 3)
+    if (columna >= 0 AND columna < cant_columnas)
+        
+        // 3. Si ambas son válidas, verificar el estado del puesto
+        if (estacionamiento[fila][columna] == 0)
+            print(0); // Éxito: Puesto libre
+        else
+            print(1); // El puesto existe pero está ocupado
+        endif
+
+    else
+        print(-1); // Error: Columna fuera de rango
+    endif
+
+else
+    print(-1); // Error: Fila fuera de rango
+endif
